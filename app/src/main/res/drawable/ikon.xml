@@ -1,0 +1,14 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp" android:height="96dp" android:viewportWidth="96" android:viewportHeight="96">
+    <!-- Mor zemin -->
+    <path android:fillColor="#704889" android:pathData="M0,0h96v96h-96z"/>
+    <!-- Anten -->
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="3.5" android:strokeLineCap="round"
+        android:pathData="M38,20 L48,30 L58,20"/>
+    <!-- TV kasası (çerçeve) -->
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="4.5" android:strokeLineJoin="round"
+        android:pathData="M22,34 h52 a5,5 0 0 1 5,5 v28 a5,5 0 0 1 -5,5 h-52 a5,5 0 0 1 -5,-5 v-28 a5,5 0 0 1 5,-5 z"/>
+    <!-- Ayak -->
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="4" android:strokeLineCap="round"
+        android:pathData="M34,80 h28"/>
+</vector>

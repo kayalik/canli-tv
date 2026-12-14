@@ -1,0 +1,48 @@
+plugins { id 'com.android.application' }
+
+// Yayın imzası: imza/keystore.properties varsa onu kullanır (GitHub'a yüklenmez).
+// Yoksa (kodu indirip derleyenler için) hata ayıklama anahtarıyla imzalar.
+def imzaDosyasi = rootProject.file('imza/keystore.properties')
+def imza = new Properties()
+if (imzaDosyasi.exists()) imzaDosyasi.withInputStream { imza.load(it) }
+
+android {
+    namespace 'tr.ev.kanallar'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'tr.ev.kanallar'
+        minSdk 23
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+    signingConfigs {
+        if (imzaDosyasi.exists()) {
+            yayin {
+                storeFile file(imza['storeFile'])
+                storePassword imza['storePassword']
+                keyAlias imza['keyAlias']
+                keyPassword imza['keyPassword']
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig imzaDosyasi.exists() ? signingConfigs.yayin : signingConfigs.debug
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+dependencies {
+    def media3 = '1.3.1'
+    implementation "androidx.media3:media3-exoplayer:$media3"
+    implementation "androidx.media3:media3-exoplayer-hls:$media3"
+    implementation "androidx.media3:media3-ui:$media3"
+}
